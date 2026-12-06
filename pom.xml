@@ -9,9 +9,9 @@
     <version>0.0.1</version>
     <packaging>jar</packaging>
 
-    <name>sdk-ylmf-open</name>
+    <name>sdk-folo</name>
     <description>FOLO软件开发工具包</description>
-    <url>https://github.com/acnxo/sdk-folo</url>
+    <url>https://github.com/cnxnc/sdk-folo</url>
 
     <licenses>
         <license>
