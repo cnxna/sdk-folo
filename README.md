@@ -1,34 +1,34 @@
-# sdk-ylmf-open
+# sdk-folo
 
 115网盘开放平台 OpenAPI 软件开发工具包。
 
 ## 技术栈
 
 - Java 21
-- Maven（groupId: `com.github.acnxo` / artifactId: `sdk-ylmf-open`）
+- Maven（groupId: `io.github.cnxnc` / artifactId: `sdk-folo`）
 - JUnit 6（junit-jupiter）
-- 基础工具库：[autil-core](https://github.com/ACANX/AUtil)（`com.acanx.util:autil-core:1.3.0`）
+- 基础工具库：[autil-core](https://github.com/ACANX/AUtil)（`com.acanx.util:autil-core:1.3.1`）
 
 ## Maven 依赖
 
 ```xml
 <dependency>
-    <groupId>com.github.acnxo</groupId>
-    <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <groupId>io.github.cnxnc</groupId>
+    <artifactId>sdk-folo</artifactId>
+    <version>0.0.1</version>
 </dependency>
 ```
 
 ## 使用
 
 ```java
-// 根包：com.github.acnxo.ylmf.open
-import com.github.acnxo.ylmf.open.YlmfOpenClient;
+// 根包：io.github.cnxnc
+import io.github.cnxnc.folo.FoloClientV3;
 
-System.out.println(YlmfOpenClient.VERSION);
+System.out.println(FoloClient.VERSION);
 ```
 
 ## 文档
 
 - 项目文档：[Docs/README.md](Docs/README.md)
-- 115网盘开放平台 OpenAPI 文档：https://www.yuque.com/115yun/open
+
