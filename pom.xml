@@ -4,14 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.github.acnxo</groupId>
-    <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <groupId>com.github.cnxnc</groupId>
+    <artifactId>sdk-folo</artifactId>
+    <version>0.0.1</version>
     <packaging>jar</packaging>
 
     <name>sdk-ylmf-open</name>
-    <description>115网盘开放平台OpenAPI软件开发工具包</description>
-    <url>https://github.com/acnxo/sdk-ylmf-open</url>
+    <description>FOLO软件开发工具包</description>
+    <url>https://github.com/acnxo/sdk-folo</url>
 
     <licenses>
         <license>
@@ -29,8 +29,8 @@
         <maven.compiler.target>21</maven.compiler.target>
 
         <!-- 依赖版本统一管理 -->
-        <autil.version>1.3.0</autil.version>
-        <json-jackson.version>1.3.0</json-jackson.version>
+        <autil.version>1.3.1</autil.version>
+        <json-jackson.version>1.3.1</json-jackson.version>
         <slf4j-api.version>2.0.17</slf4j-api.version>
         <junit.jupiter.version>6.1.3</junit.jupiter.version>
 
