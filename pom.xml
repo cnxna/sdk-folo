@@ -104,6 +104,24 @@
 
     <build>
         <plugins>
+            <!--
+                JDK 23 起 javac 默认不再运行 classpath 上的注解处理器（隐式注解处理被禁用），
+                会让 JDK 25 矩阵下的 Lombok 失效、getter/setter 不生成。
+                这里显式声明注解处理器路径，保证各 JDK 版本行为一致。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
