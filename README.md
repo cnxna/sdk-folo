@@ -17,7 +17,7 @@ Folo（Follow）API v3 软件开发工具包。
 <dependency>
     <groupId>io.github.cnxnc</groupId>
     <artifactId>sdk-folo</artifactId>
-    <version>0.0.3</version>
+    <version>0.1</version>
 </dependency>
 ```
 
@@ -80,7 +80,7 @@ GitHub Packages 的 Maven Registry：
 
 | 触发方式 | 行为 |
 | --- | --- |
-| 推送 `v*` 标签（如 `v0.0.3`） | 以标签版本（`0.0.3`）发布正式版 |
+| 推送 `v*` 标签（如 `v0.1`） | 以标签版本（`0.1`）发布正式版 |
 | 手动运行 `PublishGitHubPackages` | 可指定版本；勾选 SNAPSHOT 则发布 `x.y.z-SNAPSHOT` |
 
 发布地址：`https://maven.pkg.github.com/cnxna/sdk-folo`
