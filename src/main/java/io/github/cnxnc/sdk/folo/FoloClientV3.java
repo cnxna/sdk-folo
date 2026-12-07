@@ -99,6 +99,9 @@ public class FoloClientV3 {
     /**
      *   获取用户订阅信息
      *
+     * <p>语义与 {@link #getFoloSubscription(String)} 完全一致，保留该方法仅为兼容既有调用。
+     * 新代码请使用 {@link #getFoloSubscription(String)}，待下游迁移完成后本方法将被移除。</p>
+     *
      * @param userId 用户 ID，为空时查询全部
      * @return 接口返回结构
      */
@@ -116,6 +119,19 @@ public class FoloClientV3 {
         FoloRestResult<List<SubscriptionRo>> resp = ExtJSONUtil.parseObject(response.getBody(), typeRef.getType());
         logger.info(printErrorOrUnExpectRequestRecordInfo(GET, response.getStatusCode(), url, resp));
         return resp;
+    }
+
+    /**
+     *   获取用户订阅信息
+     *
+     * <p>本方法为 {@link #getFollowSubscription(String)} 的别名，方法名与 SDK 命名习惯保持一致，
+     * 作为新旧方法过渡期的推荐入口。两者行为完全一致，下游完成迁移后可移除旧方法。</p>
+     *
+     * @param userId 用户 ID，为空时查询全部
+     * @return 接口返回结构
+     */
+    public FoloRestResult<List<SubscriptionRo>> getFoloSubscription(String userId) {
+        return getFollowSubscription(userId);
     }
 
     /**
