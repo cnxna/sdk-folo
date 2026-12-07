@@ -61,7 +61,10 @@ public class FoloClientV3 {
     /**
      *   获取用户排名数据
      *
-     * @return
+     * <p>语义与 {@link #getUserRanking()} 完全一致，保留该方法仅为兼容既有调用。
+     * 新代码请使用 {@link #getUserRanking()}，待下游迁移完成后本方法将被移除。</p>
+     *
+     * @return 接口返回结构
      */
     public FoloRestResult<List<RankingItemRo>> getFoloRanking() {
         TypeReference<FoloRestResult<List<RankingItemRo>>> typeRef = new TypeReference<>() {};
@@ -74,6 +77,18 @@ public class FoloClientV3 {
         // 判断请求结果
         logger.info(printErrorOrUnExpectRequestRecordInfo(GET, response.getStatusCode(), FoloConst.URL_RANKING, resp));
         return resp;
+    }
+
+    /**
+     *   获取用户排名数据
+     *
+     * <p>本方法为 {@link #getFoloRanking()} 的别名，方法名与 SDK 命名习惯保持一致，
+     * 作为新旧方法过渡期的推荐入口。两者行为完全一致，下游完成迁移后可移除旧方法。</p>
+     *
+     * @return 接口返回结构
+     */
+    public FoloRestResult<List<RankingItemRo>> getUserRanking() {
+        return getFoloRanking();
     }
 
     /**
