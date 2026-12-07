@@ -22,7 +22,7 @@ Folo（Follow）API v3 软件开发工具包。
 <dependency>
     <groupId>io.github.cnxnc</groupId>
     <artifactId>sdk-folo</artifactId>
-    <version>0.1.2</version>
+    <version>0.2</version>
 </dependency>
 ```
 
@@ -120,6 +120,7 @@ mvn deploy -P github-packages  # 发布到 GitHub Packages
 | --- | --- | --- |
 | `CICD` | push / PR 到 `main`、`dev`、`dependa` | 编译（JDK 21 / 25）、单元测试、SpotBugs、打包 |
 | `PublishGitHubPackages` | 推送 `v*` tag / 手动 | 发布 jar / sources / javadoc |
+| `AutoTagRelease` | 发版 PR（`Release:V<版本号>`）合并到 `main` | 校验版本后自动打 tag，并触发发布 |
 | `AutoMergeDependencyUpgradeSuccessPR` | 依赖升级 PR / 定时 | 自动合并依赖升级 PR 到 `dependa` |
 
 ## 发布到 GitHub Packages
@@ -129,7 +130,8 @@ GitHub Packages 的 Maven Registry：
 
 | 触发方式 | 行为 |
 | --- | --- |
-| 推送 `v*` 标签（如 `v0.1.2`） | 以标签版本（`0.1.2`）发布正式版 |
+| 推送 `v*` 标签（如 `v0.2`） | 以标签版本（`0.2`）发布正式版 |
+| 发版 PR `Release:V<版本号>` 合并到 `main` | `AutoTagRelease` 自动打 tag 并触发发布 |
 | 手动运行 `PublishGitHubPackages` | 可指定版本；勾选 SNAPSHOT 则发布 `x.y.z-SNAPSHOT` |
 
 发布地址：`https://maven.pkg.github.com/cnxna/sdk-folo`
@@ -176,6 +178,14 @@ mvn deploy -P github-packages
 ```
 
 凭据同样来自 `~/.m2/settings.xml` 中 `id=github` 的 server 配置。
+
+## 许可证
+
+本项目采用 **GNU General Public License v3.0**（GPL-3.0）发布，许可证全文见 [LICENSE](LICENSE)，
+`pom.xml` 中的 `<licenses>` 与之一致。
+
+> GPL-3.0 属于 copyleft 许可证：分发包含本库的软件时，整体也需要以 GPL-3.0 授权并提供源码。
+> 若需在闭源项目中作为依赖使用，需与维护者另行讨论授权方式。
 
 ## 文档
 

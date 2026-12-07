@@ -6,7 +6,7 @@
 
     <groupId>io.github.cnxnc</groupId>
     <artifactId>sdk-folo</artifactId>
-    <version>0.1.2</version>
+    <version>0.2</version>
     <packaging>jar</packaging>
 
     <name>sdk-folo</name>
@@ -15,8 +15,9 @@
 
     <licenses>
         <license>
-            <name>MIT License</name>
-            <url>https://opensource.org/licenses/MIT</url>
+            <name>GNU General Public License v3.0</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.txt</url>
+            <distribution>repo</distribution>
         </license>
     </licenses>
 

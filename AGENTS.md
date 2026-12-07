@@ -21,6 +21,8 @@
 ```
 
 3. 发布以**版本号**为唯一标识，`pom.xml` 版本、Git tag、Maven 包版本三者必须**完全一致**。
+4. **发版 PR（`dev` → `main`）的合并必须由人工确认**，Agent 不得自行合并（详见 4.3）。
+5. 打 tag 与发布由 `AutoTagRelease` 工作流在发版 PR 合并后**自动完成**（详见 4.4）。
 
 ---
 
@@ -36,6 +38,7 @@
 ### 2.1 `main` 分支约束
 
 - **禁止**直接 `git push` 到 `main`，**禁止**直接向 `main` 提合并请求（除发版 PR 外）。
+- `dev → main` 的发版 PR **只能由人工确认合并**；Agent 不得自行合并，未经逐次授权也不得代人工确认。
 - **禁止**在 `main` 上直接改代码、改配置、改文档。
 - 发现 `main` 有问题时，正确做法是回到 `dev` 修复，再走一次发版流程。
 - 建议在 GitHub 仓库设置中为 `main` 开启分支保护（Require PR + Require status checks），以机器手段兜底。
@@ -146,26 +149,48 @@
 
 版本号在 `dev` 上就位后，用**一个发版 PR** 把 `dev` 累积的全部变更合入 `main`：
 
-1. **标题格式固定为 `Release:V<版本号>`**（`V` 大写，`<版本号>` 与 `pom.xml` 一致，例如 `Release:V0.1.2`）；
+1. **标题格式固定为 `Release:V<版本号>`**（`V` 大写，`<版本号>` 与 `pom.xml` 一致，例如 `Release:V0.2`）；
 2. `head` 使用 `dev`，`base` 使用 `main`；
-3. PR 正文需列出本次发布包含的变更范围（可引用已合并的 PR 列表）与目标包坐标。
+3. 创建后**交由人工审阅与确认合并**。Agent 只能创建 PR、等待 CI 结果，**不得自行合并发版 PR**；
+4. CI 全绿后，由人工或经人工明确授权后合并，合并方式默认 squash。
 
-   ```bash
-   gh pr create --base main --head dev \
-     --title "Release:V<版本号>" \
-     --body "…本次发布包含的变更范围与包坐标…"
-   ```
-
-4. CI 全绿后合并，合并方式默认 squash。
+> **合并权限约束（强制）**：`dev → main` 的发版 PR 是对外发布动作，
+> **Agent 一律不得自行合并**，必须由人工在 GitHub 上确认合并，或由人工逐次明确授权后再执行。
+> 未经授权自动合并发版 PR 属于违规操作。
 
 > 标题命名是强制要求：所有发版 PR 必须统一为 `Release:V<版本号>`，便于在 PR 列表与发版记录中识别、
 > 也便于后续按标题检索历史发版。
 
-### 4.4 打 tag 与发布
+### 4.4 自动打 tag 与发布
 
-发版 PR 合并到 `main` 后：
+发版 PR 合并到 `main` 后，**打 tag 与发布由工作流自动完成**，不需要人工执行。
 
-1. **在 `main` 的最新提交上**打 annotated tag，tag 名必须是 `v` + 版本号：
+`AutoTagRelease` 工作流在发版 PR 被合并后自动：
+
+| 步骤 | 行为 |
+| --- | --- |
+| 1 | 从 PR 标题解析版本号（`Release:V0.2` → `0.2`） |
+| 2 | 与 `pom.xml` 的 `<version>` 比对，不一致则失败 |
+| 3 | 在 `main` 上创建 annotated tag `v<版本号>` 并推送 |
+| 4 | 显式触发 `PublishGitHubPackages` 发布包 |
+
+发布坐标与产物：
+
+```
+io.github.cnxnc:sdk-folo:<版本号>
+产物：jar / sources.jar / javadoc.jar
+```
+
+若 tag `v<版本号>` 已存在（版本号不可复用），工作流会给出警告并跳过，不会重复发布。
+
+> 为什么用显式触发：GitHub 规定用 `GITHUB_TOKEN` 推送 tag 产生的事件不会再触发新的 workflow run，
+> 所以 tag 推送本身拉不起发布流程，工作流改用 `workflow_dispatch` 触发。
+
+### 4.5 发布校验与回流
+
+1. **人工校验**：在 GitHub Packages 页面与 Release/Tag 列表确认新版本已发布，
+   并核对 `pom.xml` 版本、tag、包版本三者一致；
+2. 若自动流程失败（例如版本号不一致、tag 冲突），按需人工兜底：
 
    ```bash
    git switch main && git pull --ff-only
@@ -173,19 +198,7 @@
    git push origin v<版本号>
    ```
 
-2. 推送 tag 会自动触发 `PublishGitHubPackages` 工作流，发布：
-
-   ```
-   io.github.cnxnc:sdk-folo:<版本号>
-   ```
-
-   产物包含 `jar`、`sources.jar`、`javadoc.jar` 三个构件。
-
-3. 发布完成后核对 GitHub Packages 上确实出现该版本，并向使用者同步坐标。
-
-### 4.5 发布后回流
-
-1. 将 `main` 合并回 `dev`，保证两者内容一致，避免下次发版产生回流冲突：
+3. 将 `main` 合并回 `dev`，保证两者内容一致，避免下次发版产生回流冲突：
 
    ```bash
    git switch dev && git pull --ff-only
@@ -193,7 +206,7 @@
    git push origin dev
    ```
 
-2. 删除发版分支 `chore/release-<版本号>`（远程 + 本地）。
+4. 删除发版分支 `chore/release-<版本号>`（远程 + 本地）。
 
 ---
 
@@ -218,7 +231,7 @@
 - 破坏性变更 → 递增主版本；
 - 新增功能（向后兼容）→ 递增次版本；
 - Bug 修复与内部调整 → 递增修订号；
-- tag 一律带 `v` 前缀，例如 `v0.1.1`；`pom.xml` 与包版本不带前缀。
+- tag 一律带 `v` 前缀，例如 `v0.2`；`pom.xml` 与包版本不带前缀。
 - 版本号一经发布**不得复用**：不能对已存在的版本重新打 tag 或重复发布。
 
 ---
@@ -229,6 +242,7 @@
 | --- | --- | --- | --- |
 | `CICD` | `.github/workflows/CICD.yml` | push 到 `main` / `dev` / `dependa` / `feat/**` / `fix/**` / `refactor/**` / `ci/**`；PR 目标为 `main` / `dev` / `dependa`；每周定时 | 编译、单元测试、静态分析、打包 |
 | `PublishGitHubPackages` | `.github/workflows/PublishGitHubPackages.yml` | 推送 `v*` tag；手动触发 | 发布 jar / sources / javadoc 到 GitHub Packages |
+| `AutoTagRelease` | `.github/workflows/AutoTagRelease.yml` | 发版 PR（`dev` → `main`，标题 `Release:V<版本号>`）被合并 | 校验版本 → 打 tag → 触发发布 |
 | `AutoMergeDependencyUpgradeSuccessPR` | `.github/workflows/AutoMergeDependencyUpgradeSuccessPR.yml` | 依赖升级 PR 的 CI 通过；每 6 小时定时兜底 | 自动合并依赖升级 PR 到 `dependa` |
 
 - 任一步骤失败即视为不可合并，必须先修复；
@@ -240,11 +254,14 @@
 
 1. **默认基线是 `dev`**：所有改动从 `origin/dev` 切分支，PR 目标写 `--base dev`。
 2. **绝不直接向 `main` 提交或推送**；对 `main` 的写入只能通过发版 PR。
-3. 发版相关的操作（升版本号、打 tag、触发发布）属于**对外发布行为**，须在获得明确授权后执行。
-4. 不执行 `git push --force` 或任何改写远程历史的操作。
-5. 不把真实凭据、Token、Cookie、私钥写入仓库或日志。
-6. 合并后及时清理临时分支，保持 `main` / `dev` / `dependa` 之外不残留分支。
-7. 汇报时如实说明做了什么、跳过了什么、哪一步失败了，并附关键输出。
+3. **绝不自作主张合并发版 PR**：Agent 可以创建 `dev → main` 的 `Release:V<版本号>` PR、等待 CI，
+   但**必须交由人工确认合并**；即使 CI 全绿也不得自行合并。
+4. 发版相关的其他动作（升版本号、创建发版 PR）需在获得明确授权后执行；
+   打 tag 与发布由 `AutoTagRelease` 自动完成，Agent 不应手动打 tag（除非自动流程失败且人工要求兜底）。
+5. 不执行 `git push --force` 或任何改写远程历史的操作。
+6. 不把真实凭据、Token、Cookie、私钥写入仓库或日志。
+7. 合并后及时清理临时分支，保持 `main` / `dev` / `dependa` 之外不残留分支。
+8. 汇报时如实说明做了什么、跳过了什么、哪一步失败了，并附关键输出。
 
 ---
 
@@ -256,6 +273,8 @@
 | 改文档 | 从 `dev` 切 `docs/*` → PR 到 `dev` |
 | 升级依赖 | 交给 Dependabot / Actions，PR 目标 `dependa` |
 | 把依赖升级带进开发线 | 人工或 Agent 发起 `dependa → dev` 的 PR |
-| 发布新版本 | 先在 `dev` 更新版本号（普通 PR）→ 发版 PR `dev → main`，标题固定 `Release:V<版本号>` → 在 `main` 打 `v<版本号>` tag → 自动发布 |
+| 发布新版本 | 先在 `dev` 更新版本号（普通 PR）→ 创建发版 PR `dev → main`，标题 `Release:V<版本号>` → **人工确认合并** → 工作流自动打 tag 并发布 |
+| 合并发版 PR | **仅人工**（Agent 不得自行合并） |
+| 打 tag / 发布 | 由 `AutoTagRelease` 自动完成；仅在其失败时人工兜底 |
 | 修 `main` 上的问题 | 回 `dev` 修复 → 走一次发版流程 |
 | 临时分支合并完了 | 删除远程与本地分支 |
