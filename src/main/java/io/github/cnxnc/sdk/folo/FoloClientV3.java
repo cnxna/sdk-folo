@@ -61,12 +61,23 @@ public class FoloClientV3 {
     /**
      *   获取用户排名数据
      *
-     * <p>语义与 {@link #getUserRanking()} 完全一致，保留该方法仅为兼容既有调用。
-     * 新代码请使用 {@link #getUserRanking()}，待下游迁移完成后本方法将被移除。</p>
+     * @return 接口返回结构
+     * @deprecated 方法名与 SDK 命名习惯不一致，请改用 {@link #getUserRanking()}。
+     *             本方法仅保留响应委托，待下游迁移完成后将被移除。
+     */
+    @Deprecated(since = "0.0.3", forRemoval = true)
+    public FoloRestResult<List<RankingItemRo>> getFoloRanking() {
+        return getUserRanking();
+    }
+
+    /**
+     *   获取用户排名数据
+     *
+     * <p>本方法为排名查询的实际实现，旧方法 {@link #getFoloRanking()} 已标记为过时并委托到本方法。</p>
      *
      * @return 接口返回结构
      */
-    public FoloRestResult<List<RankingItemRo>> getFoloRanking() {
+    public FoloRestResult<List<RankingItemRo>> getUserRanking() {
         TypeReference<FoloRestResult<List<RankingItemRo>>> typeRef = new TypeReference<>() {};
         Map<String, String> header = new HashMap<>();
         setBasicHttpContext(header);
@@ -77,18 +88,6 @@ public class FoloClientV3 {
         // 判断请求结果
         logger.info(printErrorOrUnExpectRequestRecordInfo(GET, response.getStatusCode(), FoloConst.URL_RANKING, resp));
         return resp;
-    }
-
-    /**
-     *   获取用户排名数据
-     *
-     * <p>本方法为 {@link #getFoloRanking()} 的别名，方法名与 SDK 命名习惯保持一致，
-     * 作为新旧方法过渡期的推荐入口。两者行为完全一致，下游完成迁移后可移除旧方法。</p>
-     *
-     * @return 接口返回结构
-     */
-    public FoloRestResult<List<RankingItemRo>> getUserRanking() {
-        return getFoloRanking();
     }
 
     /**
@@ -114,13 +113,25 @@ public class FoloClientV3 {
     /**
      *   获取用户订阅信息
      *
-     * <p>语义与 {@link #getFoloSubscription(String)} 完全一致，保留该方法仅为兼容既有调用。
-     * 新代码请使用 {@link #getFoloSubscription(String)}，待下游迁移完成后本方法将被移除。</p>
+     * @param userId 用户 ID，为空时查询全部
+     * @return 接口返回结构
+     * @deprecated 方法名与 SDK 命名习惯不一致，请改用 {@link #getFoloSubscription(String)}。
+     *             本方法仅保留响应委托，待下游迁移完成后将被移除。
+     */
+    @Deprecated(since = "0.0.3", forRemoval = true)
+    public FoloRestResult<List<SubscriptionRo>> getFollowSubscription(String userId) {
+        return getFoloSubscription(userId);
+    }
+
+    /**
+     *   获取用户订阅信息
+     *
+     * <p>本方法为订阅查询的实际实现，旧方法 {@link #getFollowSubscription(String)} 已标记为过时并委托到本方法。</p>
      *
      * @param userId 用户 ID，为空时查询全部
      * @return 接口返回结构
      */
-    public FoloRestResult<List<SubscriptionRo>> getFollowSubscription(String userId) {
+    public FoloRestResult<List<SubscriptionRo>> getFoloSubscription(String userId) {
         TypeReference<FoloRestResult<List<SubscriptionRo>>> typeRef = new TypeReference<>() {};
         Map<String, String> header = new HashMap<>();
         setBasicHttpContext(header);
@@ -134,19 +145,6 @@ public class FoloClientV3 {
         FoloRestResult<List<SubscriptionRo>> resp = ExtJSONUtil.parseObject(response.getBody(), typeRef.getType());
         logger.info(printErrorOrUnExpectRequestRecordInfo(GET, response.getStatusCode(), url, resp));
         return resp;
-    }
-
-    /**
-     *   获取用户订阅信息
-     *
-     * <p>本方法为 {@link #getFollowSubscription(String)} 的别名，方法名与 SDK 命名习惯保持一致，
-     * 作为新旧方法过渡期的推荐入口。两者行为完全一致，下游完成迁移后可移除旧方法。</p>
-     *
-     * @param userId 用户 ID，为空时查询全部
-     * @return 接口返回结构
-     */
-    public FoloRestResult<List<SubscriptionRo>> getFoloSubscription(String userId) {
-        return getFollowSubscription(userId);
     }
 
     /**
