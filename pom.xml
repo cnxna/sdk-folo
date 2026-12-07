@@ -6,7 +6,7 @@
 
     <groupId>io.github.cnxnc</groupId>
     <artifactId>sdk-folo</artifactId>
-    <version>0.1.2</version>
+    <version>0.2</version>
     <packaging>jar</packaging>
 
     <name>sdk-folo</name>
