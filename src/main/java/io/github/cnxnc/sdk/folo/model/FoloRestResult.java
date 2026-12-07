@@ -16,6 +16,15 @@ public class FoloRestResult<T> {
 
     private T data;
 
+    /**
+     * 无参构造器
+     *
+     * <p>JSON 反序列化时需要，否则 Jackson 无法构造实例（只有带参构造器且无
+     * {@code @JsonCreator} / {@code @JsonDeserialize} 时会报 InvalidDefinitionException）。</p>
+     */
+    public FoloRestResult() {
+    }
+
     public FoloRestResult(Integer code, T data) {
         this.code = code;
         this.data = data;
