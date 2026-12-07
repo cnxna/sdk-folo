@@ -17,7 +17,7 @@ Folo（Follow）API v3 软件开发工具包。
 <dependency>
     <groupId>io.github.cnxnc</groupId>
     <artifactId>sdk-folo</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
 </dependency>
 ```
 
