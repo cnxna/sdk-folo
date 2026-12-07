@@ -27,6 +27,17 @@ class FoloRestResultTest {
     }
 
     @Test
+    void noArgsConstructorShouldSupportJsonDeserialization() {
+        FoloRestResult<String> result = new FoloRestResult<>();
+        assertNull(result.getCode());
+        assertNull(result.getData());
+
+        result.setCode(0);
+        result.setData("data");
+        assertEquals(new FoloRestResult<>("data"), result);
+    }
+
+    @Test
     void fullConstructorShouldKeepGivenCode() {
         FoloRestResult<String> result = new FoloRestResult<>(500, "error");
         assertEquals(Integer.valueOf(500), result.getCode());
