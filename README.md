@@ -49,19 +49,29 @@ FoloClientV3 client = new FoloClientV3("authjs.session-token=...; __Secure-bette
 FoloRestResult<UserInfoRo> userInfo = client.getUserInfo("<userId>", "<handle>");
 
 // 获取用户排名数据
-client.getFoloRanking();
+client.getUserRanking();
 ```
 
 可用方法：
 
 | 方法 | 说明 |
 | --- | --- |
-| `getFoloRanking()` | 用户排名 |
+| `getUserRanking()` | 用户排名 |
 | `getUserInfo(userId, handle)` | 用户基本信息 |
-| `getFollowSubscription(userId)` | 用户订阅信息（`userId` 可为空） |
+| `getFoloSubscription(userId)` | 用户订阅信息（`userId` 可为空） |
 | `getUserTransaction(userId, type)` | 用户交易记录 |
 | `getFeedInfo(feedId)` | Feed 详情 |
 | `getListInfo(listId)` | 列表详情 |
+
+### 已过时方法
+
+下列方法自 `0.0.3` 起标记为 `@Deprecated(forRemoval = true)`，仅保留委托调用，
+待下游完成迁移后移除。新代码请使用右侧的替代方法：
+
+| 已过时 | 替代方法 |
+| --- | --- |
+| `getFoloRanking()` | `getUserRanking()` |
+| `getFollowSubscription(userId)` | `getFoloSubscription(userId)` |
 
 ## 发布到 GitHub Packages
 
@@ -70,7 +80,7 @@ GitHub Packages 的 Maven Registry：
 
 | 触发方式 | 行为 |
 | --- | --- |
-| 推送 `v*` 标签（如 `v0.0.1`） | 以标签版本（`0.0.1`）发布正式版 |
+| 推送 `v*` 标签（如 `v0.0.2`） | 以标签版本（`0.0.2`）发布正式版 |
 | 手动运行 `PublishGitHubPackages` | 可指定版本；勾选 SNAPSHOT 则发布 `x.y.z-SNAPSHOT` |
 
 发布地址：`https://maven.pkg.github.com/cnxna/sdk-folo`
