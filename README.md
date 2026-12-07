@@ -177,6 +177,14 @@ mvn deploy -P github-packages
 
 凭据同样来自 `~/.m2/settings.xml` 中 `id=github` 的 server 配置。
 
+## 许可证
+
+本项目采用 **GNU General Public License v3.0**（GPL-3.0）发布，许可证全文见 [LICENSE](LICENSE)，
+`pom.xml` 中的 `<licenses>` 与之一致。
+
+> GPL-3.0 属于 copyleft 许可证：分发包含本库的软件时，整体也需要以 GPL-3.0 授权并提供源码。
+> 若需在闭源项目中作为依赖使用，需与维护者另行讨论授权方式。
+
 ## 文档
 
 - 项目文档：[Docs/README.md](Docs/README.md)
